@@ -1,0 +1,726 @@
+:root,
+:root[data-theme="tokyo-night"] {
+  color-scheme: dark;
+  --bg: #1a1b26;
+  --bg-glow: #292e46;
+  --panel: #24283b;
+  --text: #c0caf5;
+  --muted: #a0abd0;
+  --blue: #7aa2f7;
+  --pink: #f7768e;
+  --green: #9ece6a;
+  --purple: #bb9af7;
+  --teal: #73daca;
+  --orange: #ff9e64;
+  --yellow: #e0af68;
+  --border: #c0caf526;
+  --surface: #1a1b2680;
+  --surface-solid: #24283b;
+  --surface-hover: #292e46;
+  --surface-pressed: #7aa2f730;
+  --surface-deep: #1a1b26;
+  --accent-soft: #7aa2f720;
+  --cover-start: #bb9af72a;
+  --cover-end: #f7768e30;
+  --cover-border: #f7768e50;
+  --purple-border: #bb9af755;
+  --danger-border: #f7768e70;
+  --green-border: #9ece6a66;
+  --overlay: #0b0d18bb;
+  --shadow-soft: #00000014;
+  --shadow-strong: #00000030;
+}
+
+:root[data-theme="dracula"] {
+  color-scheme: dark;
+  --bg: #282a36;
+  --bg-glow: #383a59;
+  --panel: #303241;
+  --text: #f8f8f2;
+  --muted: #b8b8ce;
+  --blue: #bd93f9;
+  --pink: #ff5555;
+  --green: #50fa7b;
+  --purple: #ff79c6;
+  --teal: #8be9fd;
+  --orange: #ffb86c;
+  --yellow: #f1fa8c;
+  --border: #f8f8f226;
+  --surface: #282a3680;
+  --surface-solid: #303241;
+  --surface-hover: #383a59;
+  --surface-pressed: #bd93f930;
+  --surface-deep: #282a36;
+  --accent-soft: #bd93f920;
+  --cover-start: #ff79c62a;
+  --cover-end: #ff555530;
+  --cover-border: #ff555550;
+  --purple-border: #ff79c655;
+  --danger-border: #ff555570;
+  --green-border: #50fa7b66;
+  --overlay: #0b0d18bb;
+  --shadow-soft: #00000014;
+  --shadow-strong: #00000030;
+}
+
+:root[data-theme="nord"] {
+  color-scheme: dark;
+  --bg: #2e3440;
+  --bg-glow: #434c5e;
+  --panel: #3b4252;
+  --text: #eceff4;
+  --muted: #b5c0d0;
+  --blue: #88c0d0;
+  --pink: #f08c96;
+  --green: #a3be8c;
+  --purple: #b48ead;
+  --teal: #8fbcbb;
+  --orange: #d08770;
+  --yellow: #ebcb8b;
+  --border: #eceff426;
+  --surface: #2e344080;
+  --surface-solid: #3b4252;
+  --surface-hover: #434c5e;
+  --surface-pressed: #88c0d030;
+  --surface-deep: #2e3440;
+  --accent-soft: #88c0d020;
+  --cover-start: #b48ead2a;
+  --cover-end: #f08c9630;
+  --cover-border: #f08c9650;
+  --purple-border: #b48ead55;
+  --danger-border: #f08c9670;
+  --green-border: #a3be8c66;
+  --overlay: #0b0d18bb;
+  --shadow-soft: #00000014;
+  --shadow-strong: #00000030;
+}
+
+:root[data-theme="catppuccin"] {
+  color-scheme: dark;
+  --bg: #1e1e2e;
+  --bg-glow: #313244;
+  --panel: #272738;
+  --text: #cdd6f4;
+  --muted: #a6adc8;
+  --blue: #89b4fa;
+  --pink: #f38ba8;
+  --green: #a6e3a1;
+  --purple: #cba6f7;
+  --teal: #94e2d5;
+  --orange: #fab387;
+  --yellow: #f9e2af;
+  --border: #cdd6f426;
+  --surface: #1e1e2e80;
+  --surface-solid: #272738;
+  --surface-hover: #313244;
+  --surface-pressed: #89b4fa30;
+  --surface-deep: #1e1e2e;
+  --accent-soft: #89b4fa20;
+  --cover-start: #cba6f72a;
+  --cover-end: #f38ba830;
+  --cover-border: #f38ba850;
+  --purple-border: #cba6f755;
+  --danger-border: #f38ba870;
+  --green-border: #a6e3a166;
+  --overlay: #0b0d18bb;
+  --shadow-soft: #00000014;
+  --shadow-strong: #00000030;
+}
+
+:root[data-theme="daylight"] {
+  color-scheme: light;
+  --bg: #f2f5fa;
+  --bg-glow: #e1e8f3;
+  --panel: #ffffff;
+  --text: #1e293b;
+  --muted: #526175;
+  --blue: #2858ba;
+  --pink: #b4233d;
+  --green: #26713c;
+  --purple: #7141a8;
+  --teal: #126b72;
+  --orange: #9a4a13;
+  --yellow: #806300;
+  --border: #1e293b26;
+  --surface: #f2f5fa80;
+  --surface-solid: #ffffff;
+  --surface-hover: #e1e8f3;
+  --surface-pressed: #2858ba30;
+  --surface-deep: #f2f5fa;
+  --accent-soft: #2858ba20;
+  --cover-start: #7141a82a;
+  --cover-end: #b4233d30;
+  --cover-border: #b4233d50;
+  --purple-border: #7141a855;
+  --danger-border: #b4233d70;
+  --green-border: #26713c66;
+  --overlay: #0b0d18bb;
+  --shadow-soft: #00000014;
+  --shadow-strong: #00000030;
+}
+/* Locally hosted fonts keep themes consistent on Windows and iPadOS. */
+@font-face {
+  font-family: "Deck Mono";
+  src: url("fonts/jetbrains-mono.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Deck Grotesk";
+  src: url("fonts/space-grotesk.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Deck Manrope";
+  src: url("fonts/manrope.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Deck Rounded";
+  src: url("fonts/nunito.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Deck Sans";
+  src: url("fonts/dm-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Tokyo Night: a restrained terminal with glass surfaces and a fine grid. */
+:root,
+:root[data-theme="tokyo-night"] {
+  --font-ui: "Deck Mono", monospace;
+  --font-heading: "Deck Mono", monospace;
+  --panel-radius: 12px;
+  --button-radius: 8px;
+  --tab-radius: 6px;
+  --panel-shadow: inset 0 1px 0 #c0caf514, 0 10px 24px #00000025;
+}
+body {
+  font-family: var(--font-ui);
+}
+h1,
+h2,
+.track-info h3,
+.disc-btn strong {
+  font-family: var(--font-heading);
+}
+.panel {
+  border-radius: var(--panel-radius);
+  box-shadow: var(--panel-shadow);
+}
+.button,
+.theme-choice,
+.steam-card,
+.audio-controls select,
+.steam-toolbar input,
+.pair-card input,
+[data-theme] #apps .app-btn {
+  border-radius: var(--button-radius);
+}
+.tab {
+  border-radius: var(--tab-radius);
+}
+#clock {
+  font-family: var(--font-ui);
+}
+:root:not([data-theme]) body,
+[data-theme="tokyo-night"] body {
+  background:
+    linear-gradient(#7aa2f707 1px, transparent 1px),
+    linear-gradient(90deg, #7aa2f707 1px, transparent 1px),
+    linear-gradient(135deg, #283b62 0%, #29243f 45%, #131925 100%);
+  background-size:
+    40px 40px,
+    40px 40px,
+    auto;
+}
+[data-theme="tokyo-night"] .panel {
+  background: #24283be6;
+}
+[data-theme="tokyo-night"] .tab.active {
+  border-bottom: 3px solid var(--blue);
+}
+[data-theme="tokyo-night"] .eyebrow {
+  letter-spacing: 0.22em;
+}
+
+/* Dracula: bold geometric lettering, sharp edges, and offset neon borders. */
+:root[data-theme="dracula"] {
+  --font-ui: "Deck Grotesk", sans-serif;
+  --font-heading: "Deck Grotesk", sans-serif;
+  --panel-radius: 3px;
+  --button-radius: 3px;
+  --tab-radius: 3px;
+  --panel-shadow: 5px 5px 0 #181923;
+  --panel: #252631;
+}
+[data-theme="dracula"] body {
+  background:
+    radial-gradient(ellipse at top left, #bd93f92a, transparent 60%),
+    linear-gradient(135deg, #362348 0%, #252333 50%, #422438 100%);
+}
+[data-theme="dracula"] .panel {
+  border: 1px solid #bd93f955;
+  border-top: 3px solid var(--purple);
+}
+[data-theme="dracula"] h1 {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+[data-theme="dracula"] h2 {
+  color: var(--purple);
+  letter-spacing: 0.18em;
+}
+[data-theme="dracula"] .tab.active {
+  color: #20212b;
+  background: var(--purple);
+  border-color: var(--purple);
+  font-weight: 700;
+}
+[data-theme="dracula"] .button {
+  box-shadow: 2px 2px 0 #181923;
+}
+[data-theme="dracula"] #clock {
+  font-weight: 700;
+}
+
+/* Nord: matte, quiet, and flat, with compact Scandinavian typography. */
+:root[data-theme="nord"] {
+  --font-ui: "Deck Manrope", sans-serif;
+  --font-heading: "Deck Manrope", sans-serif;
+  --panel-radius: 8px;
+  --button-radius: 5px;
+  --tab-radius: 5px;
+  --panel-shadow: none;
+  --surface: #343b49;
+}
+[data-theme="nord"] body {
+  background: linear-gradient(135deg, #435c6d 0%, #354653 45%, #252d3c 100%);
+}
+[data-theme="nord"] .panel {
+  border-color: #4c566a;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+[data-theme="nord"] .tab {
+  border-color: transparent;
+  background: #3b4252;
+}
+[data-theme="nord"] .tab.active {
+  color: #2e3440;
+  background: #88c0d0;
+  font-weight: 700;
+}
+[data-theme="nord"] h1 {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+[data-theme="nord"] h2,
+[data-theme="nord"] .eyebrow {
+  color: #a9c6d1;
+  letter-spacing: 0.14em;
+}
+[data-theme="nord"] #clock {
+  font-weight: 400;
+}
+[data-theme="nord"] .stat {
+  background: #343b49;
+  border-color: transparent;
+}
+
+/* Catppuccin: soft rounded type, pill navigation, and pastel raised cards. */
+:root[data-theme="catppuccin"] {
+  --font-ui: "Deck Rounded", sans-serif;
+  --font-heading: "Deck Rounded", sans-serif;
+  --panel-radius: 28px;
+  --button-radius: 20px;
+  --tab-radius: 999px;
+  --panel-shadow: inset 0 1px 0 #cdd6f41a, 0 12px 28px #11111b44;
+}
+[data-theme="catppuccin"] body {
+  background:
+    radial-gradient(ellipse at top right, #cba6f72a, transparent 65%),
+    linear-gradient(135deg, #32304f 0%, #24273d 45%, #3b2a40 100%);
+}
+[data-theme="catppuccin"] .tab.active {
+  color: #1e1e2e;
+  background: #cba6f7;
+  border-color: #cba6f7;
+  font-weight: 700;
+}
+[data-theme="catppuccin"] .cover-art,
+[data-theme="catppuccin"] .stat,
+[data-theme="catppuccin"] .steam-cover {
+  border-radius: 20px;
+}
+[data-theme="catppuccin"] h1,
+[data-theme="catppuccin"] .disc-btn strong {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+[data-theme="catppuccin"] h2 {
+  text-transform: none;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+[data-theme="catppuccin"] .button {
+  border-color: #cba6f738;
+  background: #313244;
+}
+[data-theme="catppuccin"] #clock {
+  font-weight: 700;
+}
+
+/* Daylight: an editorial paper layout with serif headings and ink-blue rules. */
+:root[data-theme="daylight"] {
+  --font-ui: "Deck Sans", sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+  --panel-radius: 4px;
+  --button-radius: 6px;
+  --tab-radius: 0;
+  --panel-shadow: 0 2px 4px #1e293b0a;
+  --bg: #f4f6fa;
+  --panel: #ffffff;
+  --surface-solid: #ffffff;
+}
+[data-theme="daylight"] body {
+  background: linear-gradient(135deg, #e0ebfa 0%, #f5f7fc 45%, #eee5f5 100%);
+}
+[data-theme="daylight"] .panel {
+  border-color: #d3d9e2;
+  border-top: 2px solid #2858ba;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+[data-theme="daylight"] h1 {
+  font-size: 1.8rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+[data-theme="daylight"] h2 {
+  color: #1e293b;
+  font-size: 1.05rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+[data-theme="daylight"] .tabs {
+  gap: 0;
+  border-bottom: 1px solid #cbd2df;
+}
+[data-theme="daylight"] .tab {
+  background: transparent;
+  color: #526175;
+  border: 0;
+  border-bottom: 3px solid transparent;
+}
+[data-theme="daylight"] .tab.active {
+  color: #2858ba;
+  border-bottom-color: #2858ba;
+  font-weight: 700;
+}
+[data-theme="daylight"] .button {
+  background: #ffffff;
+  box-shadow: 0 2px 0 #1e293b0d;
+}
+[data-theme="daylight"] #clock {
+  font-weight: 400;
+  letter-spacing: -0.06em;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="daylight"] .button:hover:enabled,
+  [data-theme="catppuccin"] .button:hover:enabled {
+    background: var(--surface-hover);
+  }
+}
+@media (max-width: 620px) {
+  [data-theme="daylight"] h1 {
+    font-size: 1.45rem;
+  }
+}
+[data-theme] .button.holding,
+[data-theme] .button:active:enabled {
+  background: var(--surface-pressed);
+}
+.pair-card p,
+.pair-card strong {
+  overflow-wrap: anywhere;
+}
+/* Gold signals restart; the theme's red/pink signals shutdown. */
+:root {
+  --danger-fill: var(--pink);
+  --danger-ink: #171b28;
+}
+:root[data-theme="daylight"] {
+  --danger-ink: #ffffff;
+}
+[data-theme] .button[data-power="restart"],
+[data-theme] #power-confirm[data-power-action="restart"] {
+  --danger-fill: var(--yellow);
+}
+[data-theme] .button.danger {
+  background: var(--danger-fill);
+  border-color: var(--danger-fill);
+  color: var(--danger-ink);
+}
+[data-theme] .button.danger .control-icon,
+[data-theme] .button.danger strong,
+[data-theme] .button.danger span {
+  color: inherit;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-theme] .button.danger:hover:enabled {
+    background: var(--danger-fill);
+    border-color: var(--danger-fill);
+    filter: brightness(1.08);
+  }
+}
+[data-theme] .button.danger:active:enabled {
+  background: var(--danger-fill);
+  filter: brightness(0.92);
+}
+/* Keep the main media action prominent, with quiet skip controls. */
+:root {
+  --play-fill: var(--blue);
+  --play-ink: #171b28;
+}
+:root[data-theme="daylight"] {
+  --play-ink: #ffffff;
+}
+.music-panel .media-row {
+  grid-template-columns: minmax(0, 1fr) 68px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+[data-theme] #play {
+  width: 68px;
+  height: 68px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--play-fill);
+  background: var(--play-fill);
+  color: var(--play-ink);
+  box-shadow: 0 6px 18px var(--shadow-strong);
+}
+#play .control-icon {
+  width: 32px;
+  height: 32px;
+  color: inherit;
+}
+[data-theme] .music-panel .media-row .button:not(.play) {
+  justify-self: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-theme] #play:hover:enabled {
+    background: var(--play-fill);
+    border-color: var(--play-fill);
+    filter: brightness(1.08);
+  }
+  [data-theme] .music-panel .media-row .button:not(.play):hover:enabled {
+    color: var(--text);
+    background: var(--accent-soft);
+  }
+}
+[data-theme] #play:active:enabled {
+  background: var(--play-fill);
+  filter: brightness(0.92);
+}
+#play:disabled {
+  opacity: 0.5;
+  box-shadow: none;
+}
+/* Shared accent tokens keep interactive controls consistent within each skin. */
+:root {
+  --accent: var(--blue);
+  --on-accent: var(--bg);
+  --play-fill: var(--accent);
+  --play-ink: var(--on-accent);
+  --danger-ink: var(--on-accent);
+}
+:root[data-theme="dracula"] {
+  --on-accent: #20212b;
+}
+:root[data-theme="catppuccin"] {
+  --accent: var(--purple);
+  --accent-soft: #cba6f720;
+  --surface-pressed: #cba6f730;
+}
+:root[data-theme="daylight"] {
+  --on-accent: #ffffff;
+}
+[data-theme] .eyebrow,
+[data-theme] .tab.active,
+[data-theme] .steam-card .play,
+[data-theme] .disc-btn:not(.danger) strong,
+[data-theme] .disc-btn:not(.danger) .control-icon,
+[data-theme] .cover-art > span {
+  color: var(--accent);
+}
+[data-theme] .tab.active,
+[data-theme] .theme-choice.selected {
+  border-color: var(--accent);
+}
+[data-theme] .theme-choice.selected {
+  background: var(--accent-soft);
+}
+[data-theme="dracula"] .tab.active,
+[data-theme="nord"] .tab.active,
+[data-theme="catppuccin"] .tab.active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+[data-theme="dracula"] .panel {
+  border-top-color: var(--accent);
+}
+[data-theme="dracula"] h2 {
+  color: var(--accent);
+}
+[data-theme] .cover-art {
+  background: linear-gradient(
+    135deg,
+    var(--accent-soft),
+    var(--surface-pressed)
+  );
+  border-color: var(--accent);
+}
+[data-theme] input[type="range"],
+[data-theme] .theme-choice input {
+  accent-color: var(--accent);
+}
+[data-theme] :is(button, input, select):focus-visible {
+  outline-color: var(--accent);
+}
+/* Meter elements do not consistently honor accent-color in browsers. */
+meter {
+  background: var(--surface);
+  border-radius: 4px;
+}
+meter::-webkit-meter-bar {
+  background: var(--surface);
+  border: 0;
+  border-radius: 4px;
+}
+meter::-webkit-meter-optimum-value,
+meter::-webkit-meter-suboptimum-value,
+meter::-webkit-meter-even-less-good-value {
+  background: var(--green);
+  border-radius: 4px;
+}
+meter::-moz-meter-bar {
+  background: var(--green);
+  border-radius: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-theme] .button:not(.danger):not(#play):hover:enabled {
+    border-color: var(--accent);
+  }
+}
+/* In-page output picker avoids the native iPadOS select popup. */
+.output-control {
+  position: relative;
+}
+[data-theme] .output-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 14px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  -webkit-appearance: none;
+}
+#audio-output-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.output-chevron {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: rotate(180deg);
+}
+[aria-expanded="true"] > .output-chevron {
+  transform: rotate(0deg);
+}
+.output-list {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: grid;
+  gap: 4px;
+  padding: 6px;
+  max-height: 280px;
+  max-height: min(280px, 50vh);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--button-radius, 12px);
+  box-shadow: 0 10px 28px var(--shadow-strong);
+}
+.output-list[hidden] {
+  display: none;
+}
+.output-option {
+  -webkit-appearance: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  border: 0;
+  border-radius: var(--button-radius, 8px);
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.output-option[aria-selected="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.output-option[aria-selected="true"]::after {
+  content: "\2713";
+  flex-shrink: 0;
+}
+.output-option:active {
+  background: var(--surface-pressed);
+}
+@media (hover: hover) and (pointer: fine) {
+  .output-option:hover {
+    background: var(--surface-hover);
+  }
+}

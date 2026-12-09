@@ -1,181 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Tokyo Night Smart Deck</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.2/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
-
-    <link rel="stylesheet" href="/static/style.css?v=6">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1b26">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Smart Deck">
+  <title>Tokyo Night · Smart Deck</title>
+  <script src="{{ url_for('static', filename='theme.js') }}?v=1"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=28">
+  <link rel="stylesheet" href="{{ url_for('static', filename='themes.css') }}?v=11">
+  <script defer src="{{ url_for('static', filename='socket.io.min.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='deck.js') }}?v=33"></script>
 </head>
-
 <body>
-    <div id="dashboard">
-
-        <div id="page-1" class="page active">
-            <div class="panel system-panel">
-                <div class="time-weather">
-                    <div id="clock">--:--</div>
-                    <div class="weather">Mumbai: <span id="temp">--</span>°C</div>
-                </div>
-
-                <div class="stats-row">
-                    <button class="button stat-btn">RAM <br><span id="ram" class="val">--%</span></button>
-                    <button class="button stat-btn">CPU <br><span id="cpu" class="val">--%</span></button>
-                    <button class="button stat-btn">GPU <br><span id="gpu" class="val">--%</span></button>
-                </div>
-            </div>
-
-            <div class="panel music-panel">
-                <div class="cover-art">
-                    <img id="cover-img" src="" alt="Cover">
-                </div>
-
-                <div class="seek-wrapper">
-                    <span id="time-current">0:00</span>
-                    <div class="seek-bar">
-                        <div id="seek-fill"></div>
-                    </div>
-                    <span id="time-total">0:00</span>
-                </div>
-
-                <div class="media-row">
-                    <button class="button media-btn" onclick="sendCommand('media_prev')">
-                        <i class="fa-solid fa-backward-step"></i>
-                    </button>
-                    <button class="button media-btn play" onclick="sendCommand('media_play')">
-                        <i class="fa-solid fa-play"></i>
-                    </button>
-                    <button class="button media-btn" onclick="sendCommand('media_next')">
-                        <i class="fa-solid fa-forward-step"></i>
-                    </button>
-                </div>
-            </div>
-
-            <div class="panel app-panel">
-                <button class="button app-btn" style="border-color: var(--tokyo-blue); color: var(--tokyo-blue);"
-                    onclick="sendCommand('launch_discord')">
-                    <i class="fa-brands fa-discord"></i>
-                </button>
-
-                <button class="button app-btn" style="border-color: var(--tokyo-orange); color: var(--tokyo-orange);"
-                    onclick="sendCommand('launch_brave')">
-                    <img src="https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/brave.svg"
-                        alt="Brave"
-                        style="width: 50%; height: 50%; object-fit: contain; filter: invert(75%) sepia(50%) saturate(2000%) hue-rotate(320deg) brightness(100%) contrast(105%);">
-                </button>
-
-                <button class="button app-btn" style="border-color: var(--tokyo-pink); color: var(--tokyo-pink);"
-                    onclick="sendCommand('launch_whatsapp')">
-                    <i class="fa-brands fa-whatsapp"></i>
-                </button>
-
-                <button class="button app-btn" style="border-color: var(--tokyo-purple); color: var(--tokyo-purple);"
-                    onclick="sendCommand('launch_explorer')">
-                    <i class="fa-solid fa-folder"></i>
-                </button>
-
-                <button class="button app-btn" style="border-color: var(--tokyo-green); color: var(--tokyo-green);"
-                    onclick="sendCommand('launch_terminal')">
-                    <i class="fa-solid fa-terminal"></i>
-                </button>
-
-                <button class="button app-btn" style="border-color: var(--tokyo-yellow); color: var(--tokyo-yellow);"
-                    onclick="sendCommand('launch_steam')">
-                    <i class="fa-brands fa-steam"></i>
-                </button>
-            </div>
-        </div>
-
-        <div id="page-2" class="page">
-            <div class="panel discord-grid">
-                <button class="button disc-btn" onclick="sendCommand('discord_mute')">
-                    <i class="fa-solid fa-microphone-slash"></i>
-                    <span>MUTE</span>
-                </button>
-                <button class="button disc-btn" onclick="sendCommand('discord_deafen')">
-                    <i class="fa-solid fa-ear-deafen"></i>
-                    <span>DEAFEN</span>
-                </button>
-                <button class="button disc-btn" onclick="sendCommand('discord_screen')">
-                    <i class="fa-solid fa-desktop"></i>
-                    <span>SCREEN</span>
-                </button>
-                <button class="button disc-btn" onclick="sendCommand('discord_ptt')">
-                    <i class="fa-solid fa-walkie-talkie"></i>
-                    <span>PTT</span>
-                </button>
-            </div>
-        </div>
-
-        <button id="btn-page" class="page-toggle" onclick="togglePage()">
-            <i class="fa-solid fa-layer-group"></i>
-        </button>
-
-        <button id="btn-fs" class="page-toggle" onclick="toggleFullScreen()">
-            <i class="fa-solid fa-expand"></i>
-        </button>
-
+{% macro icon(name) -%}
+<svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-{{ name }}"></use></svg>
+{%- endmacro %}
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="icon-definitions">
+  <symbol id="icon-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+  <symbol id="icon-previous" viewBox="0 0 24 24"><path d="M5 5v14m14-14L8 12l11 7Z"/></symbol>
+  <symbol id="icon-next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7Z"/></symbol>
+  <symbol id="icon-mute" viewBox="0 0 24 24"><path d="M9 9V5a3 3 0 0 1 6 0v7M9 12a3 3 0 0 0 5 2m-8-4v2a6 6 0 0 0 10 4m2-6v2m-6 6v4m-4 0h8M3 3l18 18"/></symbol>
+  <symbol id="icon-deafen" viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2Zm16 0h-3v8h3a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2ZM3 3l18 18"/></symbol>
+  <symbol id="icon-screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10m-5-7V7m-3 3 3-3 3 3"/></symbol>
+  <symbol id="icon-talk" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/></symbol>
+  <symbol id="icon-video" viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="14" rx="3"/><path d="m15 10 7-4v12l-7-4Z"/></symbol>
+  <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M11 4 6 8H2v8h4l5 4ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="icon-volume-muted" viewBox="0 0 24 24"><path d="M11 4 6 8H2v8h4l5 4Zm5 5 6 6m0-6-6 6"/></symbol>
+  <symbol id="icon-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+  <symbol id="icon-sound" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></symbol>
+  <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/></symbol>
+  <symbol id="icon-sleep" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></symbol>
+  <symbol id="icon-restart" viewBox="0 0 24 24"><path d="M20 8a8 8 0 1 0 0 8m0-13v5h-5"/></symbol>
+  <symbol id="icon-power" viewBox="0 0 24 24"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></symbol>
+  <symbol id="icon-options" viewBox="0 0 24 24"><path d="M4 3v4m0 4v10M12 3v10m0 4v4M20 3v2m0 4v12M1 7h6m2 10h6m2-12h6"/></symbol>
+</svg>
+<main id="dashboard">
+  <header class="toolbar">
+    <div class="toolbar-options">
+      <button id="options-button" class="button subtle" aria-label="Options" title="Options" aria-expanded="false" aria-controls="options-panel">{{ icon('options') }}</button>
+      <section id="options-panel" class="panel options-panel" aria-label="Options" hidden>
+        <h2>Appearance</h2>
+        <fieldset class="theme-choices">
+          <label class="theme-choice"><input type="radio" name="deck-theme" value="tokyo-night" checked><span>Tokyo Night</span><span class="theme-swatch" style="background:linear-gradient(135deg,#1a1b26 50%,#7aa2f7 50%)" aria-hidden="true"></span></label>
+          <label class="theme-choice"><input type="radio" name="deck-theme" value="dracula"><span>Dracula</span><span class="theme-swatch" style="background:linear-gradient(135deg,#282a36 50%,#ff79c6 50%)" aria-hidden="true"></span></label>
+          <label class="theme-choice"><input type="radio" name="deck-theme" value="nord"><span>Nord</span><span class="theme-swatch" style="background:linear-gradient(135deg,#2e3440 50%,#88c0d0 50%)" aria-hidden="true"></span></label>
+          <label class="theme-choice"><input type="radio" name="deck-theme" value="catppuccin"><span>Catppuccin</span><span class="theme-swatch" style="background:linear-gradient(135deg,#1e1e2e 50%,#cba6f7 50%)" aria-hidden="true"></span></label>
+          <label class="theme-choice"><input type="radio" name="deck-theme" value="daylight"><span>Daylight</span><span class="theme-swatch" style="background:linear-gradient(135deg,#f2f5fa 50%,#2858ba 50%)" aria-hidden="true"></span></label>
+        </fieldset>
+      </section>
     </div>
+    <div class="brand"><span class="eyebrow" id="theme-name">TOKYO NIGHT</span><h1>Smart Deck</h1></div>
+    <div class="toolbar-actions"><span id="connection" role="status">Connecting…</span><button id="refresh-deck" class="button subtle" aria-label="Refresh deck" title="Refresh deck">{{ icon('restart') }}</button></div>
+  </header>
+  <nav class="tabs" aria-label="Deck pages">
+    <button class="tab active" data-page="home" aria-pressed="true">Dashboard</button>
+    <button class="tab" data-page="apps" aria-pressed="false">Apps</button>
+    <button class="tab" data-page="discord" aria-pressed="false">Discord</button>
+    <button class="tab" data-page="steam" aria-pressed="false">Steam</button>
+    <button class="tab" data-page="power" aria-pressed="false">Power</button>
+  </nav>
+  <section id="home" class="page active" aria-label="Dashboard">
+    <section class="panel system-panel">
+      <h2>At a glance</h2>
+      <div class="time-weather"><div id="clock">--:--</div><div id="date"></div><div class="weather">{{ weather_city }} <span id="temp">Weather unavailable</span></div><a id="weather-source" class="weather-source" href="https://www.met.no/en" target="_blank" rel="noopener noreferrer" hidden></a></div>
+      <div class="stats-row">
+        <div class="stat"><span>CPU</span><strong id="cpu">—</strong><meter id="cpu-meter" min="0" max="100" value="0" aria-label="CPU usage"></meter></div>
+        <div class="stat"><span>RAM</span><strong id="ram">—</strong><meter id="ram-meter" min="0" max="100" value="0" aria-label="RAM usage"></meter></div>
+        <div class="stat"><span>GPU</span><strong id="gpu">—</strong><meter id="gpu-meter" min="0" max="100" value="0" aria-label="GPU usage"></meter></div>
+      </div>
+    </section>
+    <section class="panel music-panel">
+      <h2>Now playing</h2>
+      <div class="track"><div class="cover-art"><span aria-hidden="true">♫</span><img id="cover-img" alt="Album cover" hidden></div><div class="track-info"><h3 id="track-title">No active media</h3><p id="track-artist"></p></div></div>
+      <div class="seek-wrapper"><span id="time-current">0:00</span><input id="seek" type="range" min="0" max="100" value="0" step="1" aria-label="Playback position" disabled><span id="time-total">0:00</span></div>
+      <div class="media-row"><button class="button" data-action="media_prev" aria-label="Previous track" title="Previous track" disabled>{{ icon('previous') }}</button><button class="button play" data-action="media_play" id="play" aria-label="Play" title="Play" disabled>{{ icon('play') }}</button><button class="button" data-action="media_next" aria-label="Next track" title="Next track" disabled>{{ icon('next') }}</button></div>
+    </section>
+    <section class="panel audio-panel" aria-label="PC audio">
+      <h2>Audio</h2>
+      <div class="audio-controls">
+        <div class="volume-row"><button class="button" id="audio-mute" aria-label="Mute PC audio" aria-pressed="false" title="Mute PC audio" disabled>{{ icon('volume') }}</button><input id="volume" type="range" min="0" max="100" value="0" aria-label="PC volume" disabled><output id="volume-value" for="volume">—</output></div>
+        <div class="output-control" id="audio-output-control">
+          <button class="button output-trigger" id="audio-output" aria-label="Audio output" aria-haspopup="listbox" aria-expanded="false" aria-controls="audio-output-list" disabled><span id="audio-output-name">Connecting…</span><svg class="output-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div id="audio-output-list" class="output-list" role="listbox" aria-label="Audio output devices" hidden></div>
+        </div>
+        <span id="audio-status" class="hint" role="status"></span>
+      </div>
+    </section>
 
-    <script>
-        const socket = io();
-
-        function sendCommand(action) { 
-            socket.emit('button_pressed', action); 
-        }
-
-        function togglePage() {
-            document.getElementById('page-1').classList.toggle('active');
-            document.getElementById('page-2').classList.toggle('active');
-        }
-
-        setInterval(() => {
-            document.getElementById('clock').innerText = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        }, 1000);
-
-        function formatTime(seconds) {
-            if (!seconds || isNaN(seconds)) return "0:00";
-            const m = Math.floor(seconds / 60);
-            const s = Math.floor(seconds % 60);
-            return `${m}:${s < 10 ? '0' : ''}${s}`;
-        }
-
-        function toggleFullScreen() {
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen().catch(err => {
-                    console.log(`Fullscreen error: ${err.message}`);
-                });
-            } else {
-                if (document.exitFullscreen) {
-                    document.exitFullscreen();
-                }
-            }
-        }
-
-        socket.on('update_ui', function (data) {
-            document.getElementById('cpu').innerText = data.cpu + '%';
-            document.getElementById('ram').innerText = data.ram + '%';
-            document.getElementById('gpu').innerText = data.gpu + '%';
-            document.getElementById('temp').innerText = data.temp;
-            
-            if (data.cover_art) {
-                document.getElementById('cover-img').src = data.cover_art;
-            }
-
-            document.getElementById('time-current').innerText = formatTime(data.track_pos);
-            document.getElementById('time-total').innerText = formatTime(data.track_dur);
-
-            let progressPct = 0;
-            if (data.track_dur > 0) {
-                progressPct = (data.track_pos / data.track_dur) * 100;
-            }
-            document.getElementById('seek-fill').style.width = progressPct + '%';
-        });
-    </script>
+  </section>
+  <section id="apps" class="page" aria-label="Apps" hidden>
+    <section class="panel app-panel"><div class="app-grid">
+      <button aria-label="Firefox" title="Firefox" class="button app-btn orange" data-action="launch_firefox"><img class="app-icon" src="/static/icons/firefox.ico?v=2" alt="" width="40" height="40"></button>
+      <button aria-label="Firefox Private Browsing" title="Firefox Private Browsing" class="button app-btn purple" data-action="launch_firefox_private"><img class="app-icon" src="/static/icons/firefox-private.ico?v=2" alt="" width="40" height="40"></button>
+      <button aria-label="Discord" title="Discord" class="button app-btn blue" data-action="launch_discord"><img class="app-icon" src="/static/icons/discord.ico?v=2" alt="" width="40" height="40"></button>
+      <button aria-label="Limusic" title="Limusic" class="button app-btn green" data-action="launch_limusic"><img class="app-icon" src="/static/icons/youtube-music.svg" alt="" width="40" height="40"></button>
+      <button aria-label="Steam" title="Steam" class="button app-btn yellow" data-action="launch_steam"><img class="app-icon" src="/static/icons/steam.ico?v=2" alt="" width="40" height="40"></button>
+      <button class="button app-btn pink" data-action="launch_riot" aria-label="Riot Client" title="Riot Client"><img class="app-icon" src="/static/icons/riot.ico" alt="" width="40" height="40"></button>
+      <button class="button app-btn orange" data-action="launch_vortex" aria-label="Vortex Mod Manager" title="Vortex Mod Manager"><img class="app-icon" src="/static/icons/vortex.ico" alt="" width="40" height="40"></button>
+      <button aria-label="Voicemod" title="Voicemod" class="button app-btn purple" data-action="launch_voicemod"><img class="app-icon" src="/static/icons/voicemod.ico?v=2" alt="" width="40" height="40"></button>
+      <button class="button app-btn orange" data-action="launch_foundry_assets" aria-label="Foundry assets folder" title="Foundry assets folder"><img class="app-icon" src="/static/icons/foundry.png" alt="" width="40" height="40"></button>
+      <button aria-label="Visual Studio Code" title="Visual Studio Code" class="button app-btn blue" data-action="launch_vscode"><img class="app-icon" src="/static/icons/vscode.ico?v=2" alt="" width="40" height="40"></button>
+      <button aria-label="Windows Terminal" title="Windows Terminal" class="button app-btn teal" data-action="launch_terminal"><img class="app-icon" src="/static/icons/windows-terminal.png?v=2" alt="" width="40" height="40"></button>
+      <button class="button app-btn yellow" data-action="launch_stickynotes" aria-label="Sticky Notes" title="Sticky Notes"><img class="app-icon" src="/static/icons/stickynotes.png" alt="" width="40" height="40"></button>
+      <button aria-label="File Explorer" title="File Explorer" class="button app-btn purple" data-action="launch_explorer"><img class="app-icon" src="/static/icons/explorer.ico?v=2" alt="" width="40" height="40"></button>
+      <button class="button app-btn blue" data-action="launch_settings" aria-label="Windows Settings" title="Windows Settings"><img class="app-icon" src="/static/icons/settings.png" alt="" width="40" height="40"></button>
+      <button class="button app-btn blue" data-action="launch_taskmanager" aria-label="Task Manager" title="Task Manager"><img class="app-icon" src="/static/icons/taskmanager.ico?v=2" alt="" width="40" height="40"></button>
+      <button class="button app-btn blue" data-action="launch_pcmanager" aria-label="Microsoft PC Manager" title="Microsoft PC Manager"><img class="app-icon" src="/static/icons/pcmanager.png?v=2" alt="" width="40" height="40"></button>
+    </div></section>
+  </section>
+  <section id="discord" class="page" aria-label="Discord controls" hidden>
+    <section class="panel discord-panel">
+      <div class="discord-grid">
+        <button class="button disc-btn" data-action="discord_mute" title="Toggle Discord mute">{{ icon('mute') }}<strong>Mute</strong></button>
+        <button class="button disc-btn" data-action="discord_deafen" title="Toggle Discord deafen">{{ icon('deafen') }}<strong>Deafen</strong></button>
+        <button class="button disc-btn" data-action="discord_screen" title="Send Discord screen shortcut">{{ icon('screen') }}<strong>Screen</strong></button>
+        <button class="button disc-btn" data-action="discord_voice_settings" title="Open Discord Voice Settings on the PC">{{ icon('options') }}<strong>Voice Settings</strong></button>
+      </div>
+    </section>
+  </section>
+  <section id="steam" class="page" aria-label="Steam library" hidden>
+    <section class="panel controls-panel steam-panel">
+      <div class="steam-toolbar"><input id="steam-search" type="search" placeholder="Search games" aria-label="Search installed Steam games" autocomplete="off"><span id="steam-count" class="hint" aria-live="polite"></span></div>
+      <p id="steam-status" class="hint" role="status">Open this tab to load your installed games.</p>
+      <div id="steam-games" class="steam-grid"></div>
+    </section>
+  </section>
+  <section id="power" class="page" aria-label="PC power" hidden>
+    <section class="panel controls-panel"><div class="control-grid power-grid">
+      <button class="button disc-btn" data-power="lock">{{ icon('lock') }}<strong>Lock</strong></button>
+      <button class="button disc-btn" data-power="sleep">{{ icon('sleep') }}<strong>Sleep</strong></button>
+      <button class="button disc-btn danger" data-power="restart">{{ icon('restart') }}<strong>Restart</strong></button>
+      <button class="button disc-btn danger" data-power="shutdown">{{ icon('power') }}<strong>Shut down</strong></button>
+    </div></section>
+  </section>
+  <div id="power-confirmation" class="modal-backdrop" hidden><section class="panel confirmation-card" role="dialog" aria-modal="true" aria-labelledby="power-title" aria-describedby="power-message"><h2 id="power-title">Confirm power action</h2><p id="power-message"></p><div class="confirmation-actions"><button class="button" id="power-cancel">Cancel</button><button class="button danger" id="power-confirm">Confirm</button></div></section></div>
+  <div id="feedback" role="status" aria-live="polite" hidden></div>
+</main>
 </body>
-
 </html>

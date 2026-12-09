@@ -8,6 +8,21 @@ __pycache__/
 venv/
 env/
 ENV/
+.venv/
+.tmp/
+*.log
+.deck-access.json
+.weather-cache.json
+.weather-cache.tmp
+config.local.json
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.coverage
+htmlcov/
+.vscode/
+.idea/
 
 # OS generated files
 .DS_Store
