@@ -4,6 +4,9 @@ from collections import deque
 from datetime import timedelta
 from werkzeug.security import check_password_hash
 from deck_config import load_settings
+from deck_obs import ACTIONS as OBS_ACTIONS, control_obs
+from deck_personal_apps import load_personal_apps, launch_personal
+from deck_launchers import launch_app
 from deck_access import load_credentials
 from deck_audio import audio_state, control_audio
 from deck_power import POWER_ACTIONS, execute_power
@@ -15,7 +18,6 @@ import base64
 import math
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import threading
 import time
@@ -25,6 +27,7 @@ from winsdk.windows.media.control import GlobalSystemMediaTransportControlsSessi
 import winsdk.windows.storage.streams as streams
 
 load_settings()
+personal_apps = load_personal_apps()
 app = Flask(__name__)
 credentials = load_credentials()
 app.secret_key = credentials['secret']
@@ -42,15 +45,6 @@ pair_lock = threading.Lock()
 power_lock = threading.Lock()
 power_pending = {}
 
-
-
-def find_voicemod():
-    for root in ('PROGRAMFILES', 'PROGRAMFILES(X86)', 'LOCALAPPDATA'):
-        for relative in ('Voicemod V3/Voicemod.exe', 'Voicemod/VoicemodDesktop.exe', 'Voicemod/Voicemod.exe'):
-            path = Path(os.environ.get(root, '')) / relative
-            if path.is_file():
-                return str(path)
-    return None
 
 
 def run_power(operation, sid):
@@ -110,23 +104,6 @@ def pair():
 @app.route('/api/session')
 def session_status():
     return jsonify(paired=paired())
-
-
-def find_firefox():
-    for root in ('PROGRAMFILES', 'PROGRAMFILES(X86)', 'LOCALAPPDATA'):
-        candidate = Path(os.environ.get(root, '')) / 'Mozilla Firefox/firefox.exe'
-        if candidate.is_file():
-            return str(candidate)
-    return shutil.which('firefox')
-
-
-def find_vscode():
-    for root, relative in (('PROGRAMFILES', 'Microsoft VS Code/Code.exe'),
-                           ('LOCALAPPDATA', 'Programs/Microsoft VS Code/Code.exe')):
-        candidate = Path(os.environ.get(root, '')) / relative
-        if candidate.is_file():
-            return str(candidate)
-    return None
 
 
 async def media_session():
@@ -264,6 +241,12 @@ def handle_button(payload):
         if not isinstance(payload, (str, dict)):
             raise ValueError('Invalid command.')
         action = payload if isinstance(payload, str) else payload.get('action')
+        if action in (*OBS_ACTIONS, 'obs_status', 'obs_scene'):
+            state = control_obs(action, payload.get('scene') if isinstance(payload, dict) else None)
+            return {'ok': True, 'obs': state}
+        if isinstance(action, str) and action.startswith('personal_') and action[9:] in personal_apps:
+            launch_personal(personal_apps[action[9:]])
+            return {'ok': True}
         if action == 'power_prepare':
             operation = payload.get('operation') if isinstance(payload, dict) else None
             if operation not in POWER_ACTIONS:
@@ -283,11 +266,6 @@ def handle_button(payload):
             if not pending or not isinstance(token, str) or not secrets.compare_digest(pending[0], token) or pending[2] < time.monotonic():
                 raise ValueError('Confirmation expired. Choose the power action again.')
             socketio.start_background_task(run_power, pending[1], request.sid)
-        elif action == 'launch_voicemod':
-            executable = find_voicemod()
-            if not executable:
-                raise ValueError('Voicemod is not installed in a usual Windows location.')
-            subprocess.Popen([executable])
         elif action == 'steam_launch':
             appid = payload.get('appid') if isinstance(payload, dict) else None
             if not isinstance(appid, str) or not appid.isascii() or not appid.isdigit() or appid not in {game['appid'] for game in installed_games()}:
@@ -299,56 +277,8 @@ def handle_button(payload):
             state = control_audio(action, payload)
             socketio.emit('audio', state)
             return {'ok': True, 'audio': state}
-        elif action == 'launch_discord':
-            updater = Path(os.environ['LOCALAPPDATA']) / 'Discord/Update.exe'
-            if not updater.is_file():
-                raise ValueError('Discord was not found in its usual install location.')
-            subprocess.Popen([str(updater), '--processStart', 'Discord.exe'])
-        elif action in ('launch_firefox', 'launch_firefox_private'):
-            browser = find_firefox()
-            if not browser:
-                raise ValueError('Firefox was not found. Install Firefox on this PC first.')
-            subprocess.Popen([browser, '-private-window'] if action == 'launch_firefox_private' else [browser])
-        elif action == 'launch_vscode':
-            editor = find_vscode()
-            if not editor:
-                raise ValueError('Visual Studio Code was not found in its usual install locations.')
-            subprocess.Popen([editor])
-        elif action == 'launch_pcmanager':
-            os.startfile(r'shell:AppsFolder\Microsoft.MicrosoftPCManager_8wekyb3d8bbwe!App')
-        elif action == 'launch_stickynotes':
-            os.startfile(r'shell:AppsFolder\Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App')
-        elif action == 'launch_settings':
-            os.startfile('ms-settings:')
-        elif action in ('launch_vortex', 'launch_riot'):
-            paths = ([Path(os.environ.get('DECK_VORTEX_PATH', r'D:\Vortex\Vortex.exe')),
-                      Path(os.environ['PROGRAMFILES']) / 'Black Tree Gaming Ltd/Vortex/Vortex.exe',
-                      Path(os.environ['LOCALAPPDATA']) / 'Programs/Vortex/Vortex.exe']
-                     if action == 'launch_vortex' else
-                     [Path(os.environ.get('DECK_RIOT_PATH', r'C:\Riot Games\Riot Client\RiotClientServices.exe')),
-                      Path(r'D:\Riot Games\Riot Client\RiotClientServices.exe')])
-            executable = next((path for path in paths if path.is_file()), None)
-            if executable is None:
-                raise ValueError('Vortex was not found.' if action == 'launch_vortex' else 'Riot Client was not found.')
-            subprocess.Popen([str(executable)])
-        elif action == 'launch_limusic':
-            player = Path(os.environ.get('DECK_LIMUSIC_PATH', str(Path(os.environ['LOCALAPPDATA']) / 'limusic/limusic-app.exe')))
-            if not player.is_file():
-                raise ValueError('Limusic was not found in its usual install location.')
-            subprocess.Popen([str(player)])
-        elif action == 'launch_steam':
-            os.startfile('steam://open/main')
-        elif action == 'launch_explorer':
-            subprocess.Popen(['explorer.exe'])
-        elif action == 'launch_foundry_assets':
-            folder = Path(os.environ.get('DECK_FOUNDRY_ASSETS', str(Path(os.environ['LOCALAPPDATA']) / 'FoundryVTT/Data/assets')))
-            if not folder.is_dir():
-                raise ValueError('The Foundry assets folder was not found.')
-            os.startfile(str(folder))
-        elif action == 'launch_taskmanager':
-            os.startfile(str(Path(os.environ['WINDIR']) / 'System32/Taskmgr.exe'))
-        elif action == 'launch_terminal':
-            os.startfile(r'shell:AppsFolder\Microsoft.WindowsTerminal_8wekyb3d8bbwe!App')
+        elif launch_app(action):
+            pass
         elif action in ('media_play', 'media_next', 'media_prev', 'media_seek'):
             asyncio.run(control_media(action, payload.get('position') if isinstance(payload, dict) else None))
         elif action == 'discord_voice_settings':
@@ -417,12 +347,13 @@ def steam_art(appid):
 
 @app.route('/')
 def index():
-    return render_template('index.html' if paired() else 'pair.html', weather_city=os.environ.get('DECK_CITY', 'Hanoi'))
+    return render_template('index.html' if paired() else 'pair.html', weather_city=os.environ.get('DECK_CITY', 'Weather'), weather_enabled=weather_client.enabled, personal_apps=personal_apps.values())
 
 
 if __name__ == '__main__':
     socketio.start_background_task(background_data_fetch)
-    socketio.start_background_task(weather_loop)
+    if weather_client.enabled:
+        socketio.start_background_task(weather_loop)
     socketio.start_background_task(audio_loop)
     socketio.start_background_task(ptt_watchdog)
     socketio.run(app, host='0.0.0.0', port=5000, allow_unsafe_werkzeug=True)

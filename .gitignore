@@ -27,3 +27,7 @@ htmlcov/
 # OS generated files
 .DS_Store
 Thumbs.db
+
+# Private launcher profile
+personal-apps.json
+static/personal/

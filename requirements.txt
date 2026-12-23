@@ -14,3 +14,4 @@ winsdk==1.0.0b10
 PyAutoGUI==0.9.54
 pycaw==20251023
 comtypes==1.5.0
+obsws-python==1.8.0

@@ -16,11 +16,6 @@ class TabsCommandsTest(unittest.TestCase):
     def command(self,action,**values):
         return self.client.emit('button_pressed',{'action':action,**values},callback=True)
 
-    def test_voicemod_launch_uses_detected_path(self):
-        with patch('app.find_voicemod',return_value=r'C:\Voicemod\Voicemod.exe'),patch('app.subprocess.Popen') as launch:
-            self.assertTrue(self.command('launch_voicemod')['ok'])
-            launch.assert_called_once_with([r'C:\Voicemod\Voicemod.exe'])
-
     def test_power_requires_confirmation_and_token_is_single_use(self):
         with patch('app.socketio.start_background_task') as task:
             self.assertFalse(self.command('power_execute',token='fake')['ok'])
@@ -74,8 +69,8 @@ class TabsCommandsTest(unittest.TestCase):
         for page in ('apps','steam','power'):
             self.assertIn(f'id="{page}"'.encode(),response.data)
         self.assertIn(b'power-confirmation',response.data)
-        self.assertIn(b'launch_voicemod',response.data)
-        self.assertNotIn(b'id="voicemod"',response.data)
+        self.assertIn(b'launch_obs',response.data)
+        self.assertIn(b'id="obs"',response.data)
 
 
 if __name__=='__main__': unittest.main()

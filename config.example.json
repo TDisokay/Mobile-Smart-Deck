@@ -1,10 +1,10 @@
-﻿{
-  "DECK_CITY": "Hanoi",
-  "DECK_LATITUDE": "21.0285",
-  "DECK_LONGITUDE": "105.8542",
+{
+  "DECK_CITY": "",
+  "DECK_LATITUDE": "",
+  "DECK_LONGITUDE": "",
   "DECK_WEATHER_USER_AGENT": "MobileSmartDeck/1.0 (https://github.com/TDisokay/Mobile-Smart-Deck)",
-  "DECK_VORTEX_PATH": "",
-  "DECK_RIOT_PATH": "",
-  "DECK_LIMUSIC_PATH": "",
-  "DECK_FOUNDRY_ASSETS": ""
+  "DECK_OBS_PORT": "4455",
+  "DECK_OBS_PASSWORD": "",
+  "DECK_OBS_PATH": "",
+  "DECK_KRITA_PATH": ""
 }

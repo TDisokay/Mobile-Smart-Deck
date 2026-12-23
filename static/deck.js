@@ -147,13 +147,13 @@ function recoverConnection() {
   } else socket.emit('sync_state');
 }
 controlsReady(false);
-function sendCommand(action, extra = {}) {
+function sendCommand(action, extra = {}, quiet = false) {
   if (!socket?.connected || Date.now() - lastUpdate > 10000) { recoverConnection(); return Promise.resolve(null); }
   // Never queue commands for replay after reconnecting.
   return new Promise(resolve => socket.timeout(6000).emit('button_pressed', {action, ...extra}, (error, result) => {
-    if (error) feedback('No response from the PC. Check the connection.', true);
-    else if (!result?.ok) feedback(result?.message || 'Command failed.', true);
-    else feedback('');
+    if (!quiet && error) feedback('No response from the PC. Check the connection.', true);
+    else if (!quiet && !result?.ok) feedback(result?.message || 'Command failed.', true);
+    else if (!quiet) feedback('');
     resolve(!error && result?.ok ? result : null);
   }));
 }
@@ -215,7 +215,48 @@ document.querySelectorAll('[data-page]').forEach(button => button.addEventListen
     byId(tab.dataset.page).classList.toggle('active', active);
   });
   if (button.dataset.page === 'steam') loadSteam();
+  if (button.dataset.page === 'obs') updateObs();
 }));
+let obsBusy = false;
+async function updateObs(action = 'obs_status', extra = {}) {
+  if (obsBusy || byId('obs').hidden || document.hidden) return;
+  obsBusy = true;
+  try {
+    const result = await sendCommand(action, extra, action === 'obs_status');
+    const state = result?.obs;
+    byId('obs-status').textContent = !state ? 'OBS unavailable. Open OBS and check the WebSocket setup.'
+      : !state.active ? 'Ready to record'
+      : `${state.paused ? 'Paused' : 'Recording'} ? ${state.time}`;
+    document.querySelectorAll('[data-obs]').forEach(button => {
+      const command = button.dataset.obs;
+      button.disabled = !state || (command === 'obs_start' ? state.active :
+        !state.active || (command === 'obs_pause' && state.paused) ||
+        (command === 'obs_resume' && !state.paused));
+    });
+    const scenes = byId('obs-scenes');
+    const sceneKey = JSON.stringify([state?.scene, state?.scenes]);
+    if (scenes.dataset.state !== sceneKey) {
+      scenes.dataset.state = sceneKey;
+      scenes.replaceChildren(...(state?.scenes || []).map(name => {
+        const button = document.createElement('button');
+        button.className = 'button';
+        button.textContent = name;
+        button.setAttribute('aria-pressed', String(name === state.scene));
+        button.addEventListener('click', () => updateObs('obs_scene', { scene: name }));
+        return button;
+      }));
+    }
+  } finally {
+    obsBusy = false;
+  }
+}
+document.querySelectorAll('[data-obs]').forEach(button => {
+  button.addEventListener('click', () => {
+    if (button.dataset.obs === 'obs_stop' && !window.confirm('Stop and save this recording?')) return;
+    updateObs(button.dataset.obs);
+  });
+});
+setInterval(updateObs, 3000);
 function renderSteam() {
   const query = byId('steam-search').value.trim().toLocaleLowerCase();
   const games = steamGames.filter(game => game.name.toLocaleLowerCase().includes(query));
@@ -353,16 +394,10 @@ else {
   });
   socket.on('weather', data => {
     const available = typeof data.temp === 'number' && Number.isFinite(data.temp);
-    byId('temp').textContent = available ? `${data.temp} °C${data.stale ? ' · cached' : ''}` : 'Weather unavailable';
-    const source = byId('weather-source');
-    const sources = { 'MET Norway': 'https://www.met.no/en', 'Open-Meteo': 'https://open-meteo.com/' };
-    source.hidden = !available || !sources[data.source];
-    if (!source.hidden) {
-      source.href = sources[data.source];
-      const updated = new Date(data.updated_at * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      source.textContent = `${data.source} · updated ${updated}`;
-      source.title = 'Forecast-based temperature estimate' + (data.stale ? '; showing the last successful update' : '');
-    }
+    const temp = byId('temp');
+    if (!temp) return;
+    temp.textContent = available ? `${data.temp} ?C${data.stale ? ' ? cached' : ''}` : 'Weather unavailable';
+    temp.title = available ? `Forecast estimate from ${data.source}` : '';
   });
   socket.on('update_ui', data => {
     lastUpdate = Date.now(); lastMedia = data;

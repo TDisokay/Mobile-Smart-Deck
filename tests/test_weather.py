@@ -1,4 +1,4 @@
-﻿from datetime import datetime, timezone
+from datetime import datetime, timezone
 import unittest
 from unittest.mock import Mock
 import requests
@@ -16,7 +16,7 @@ def response(source='met', temperature=28):
 class WeatherTests(unittest.TestCase):
     def setUp(self):
         self.session = Mock()
-        self.client = WeatherClient(session=self.session)
+        self.client = WeatherClient(session=self.session, latitude=10, longitude=20)
 
     def test_primary_and_cache(self):
         self.session.get.return_value = response()

@@ -1,4 +1,4 @@
-﻿"""Cached Hanoi weather with MET Norway primary and Open-Meteo fallback."""
+"""Cached local weather with MET Norway primary and Open-Meteo fallback."""
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 import json
@@ -15,8 +15,11 @@ MAX_AGE = 6 * 3600
 
 class WeatherClient:
     def __init__(self, cache_path=None, session=None, latitude=None, longitude=None):
-        self.latitude = round(float(latitude if latitude is not None else os.environ.get('DECK_LATITUDE', '21.0285')), 4)
-        self.longitude = round(float(longitude if longitude is not None else os.environ.get('DECK_LONGITUDE', '105.8542')), 4)
+        lat = latitude if latitude is not None else os.environ.get('DECK_LATITUDE')
+        lon = longitude if longitude is not None else os.environ.get('DECK_LONGITUDE')
+        self.enabled = lat not in (None, '') and lon not in (None, '')
+        self.latitude = round(float(lat), 4) if self.enabled else None
+        self.longitude = round(float(lon), 4) if self.enabled else None
         self.cache_path = Path(cache_path) if cache_path else None
         self.session = session or requests.Session()
         self.sample = None

@@ -1,11 +1,11 @@
-﻿"""Optional local configuration; process environment takes precedence."""
+"""Optional local configuration; process environment takes precedence."""
 import json
 import os
 from pathlib import Path
 
 ALLOWED_SETTINGS = {
     'DECK_CITY', 'DECK_LATITUDE', 'DECK_LONGITUDE', 'DECK_WEATHER_USER_AGENT',
-    'DECK_VORTEX_PATH', 'DECK_RIOT_PATH', 'DECK_LIMUSIC_PATH', 'DECK_FOUNDRY_ASSETS',
+    'DECK_OBS_PORT', 'DECK_OBS_PASSWORD', 'DECK_OBS_PATH', 'DECK_KRITA_PATH',
 }
 
 
@@ -21,4 +21,4 @@ def load_settings(path=None):
         raise ValueError(f'{path.name} must contain supported setting names with string values; see config.example.json')
     for key, value in settings.items():
         if value:
-            os.environ.setdefault(key, os.path.expandvars(value))
+            os.environ.setdefault(key, value if key == 'DECK_OBS_PASSWORD' else os.path.expandvars(value))

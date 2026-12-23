@@ -1,4 +1,4 @@
-﻿import asyncio
+import asyncio
 import unittest
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
@@ -19,20 +19,15 @@ class ControlsTest(unittest.TestCase):
         return self.client.emit('button_pressed', payload, callback=True)
 
     def test_firefox_launcher_uses_detected_executable(self):
-        with patch('app.find_firefox', return_value=r'C:\Firefox\firefox.exe'), patch('app.subprocess.Popen') as launch:
+        with patch('deck_launchers.find_firefox', return_value=r'C:\Firefox\firefox.exe'), patch('app.subprocess.Popen') as launch:
             self.assertTrue(self.command({'action': 'launch_firefox'})['ok'])
             launch.assert_called_once_with([r'C:\Firefox\firefox.exe'])
 
     def test_missing_browser_and_unknown_commands_report_errors(self):
-        with patch('app.find_firefox', return_value=None):
+        with patch('deck_launchers.find_firefox', return_value=None):
             self.assertFalse(self.command({'action': 'launch_firefox'})['ok'])
         for payload in (None, {}, 'unknown', {'action': 'discord_invalid'}):
             self.assertFalse(self.command(payload)['ok'])
-
-    def test_limusic_launcher(self):
-        with patch('app.Path.is_file', return_value=True), patch('app.subprocess.Popen') as launch:
-            self.assertTrue(self.command({'action': 'launch_limusic'})['ok'])
-            self.assertTrue(launch.call_args.args[0][0].endswith('limusic-app.exe'))
 
     def test_media_without_session_reports_actionable_error(self):
         with patch('app.media_session', new=AsyncMock(return_value=None)):

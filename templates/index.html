@@ -9,10 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="Smart Deck">
   <title>Tokyo Night · Smart Deck</title>
   <script src="{{ url_for('static', filename='theme.js') }}?v=1"></script>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=28">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=30">
   <link rel="stylesheet" href="{{ url_for('static', filename='themes.css') }}?v=11">
   <script defer src="{{ url_for('static', filename='socket.io.min.js') }}"></script>
-  <script defer src="{{ url_for('static', filename='deck.js') }}?v=33"></script>
+  <script defer src="{{ url_for('static', filename='deck.js') }}?v=34"></script>
+<script defer src="/static/viewport.js?v=1"></script>
 </head>
 <body>
 {% macro icon(name) -%}
@@ -61,12 +62,13 @@
     <button class="tab" data-page="apps" aria-pressed="false">Apps</button>
     <button class="tab" data-page="discord" aria-pressed="false">Discord</button>
     <button class="tab" data-page="steam" aria-pressed="false">Steam</button>
+    <button class="tab" data-page="obs" aria-pressed="false">OBS</button>
     <button class="tab" data-page="power" aria-pressed="false">Power</button>
   </nav>
   <section id="home" class="page active" aria-label="Dashboard">
     <section class="panel system-panel">
       <h2>At a glance</h2>
-      <div class="time-weather"><div id="clock">--:--</div><div id="date"></div><div class="weather">{{ weather_city }} <span id="temp">Weather unavailable</span></div><a id="weather-source" class="weather-source" href="https://www.met.no/en" target="_blank" rel="noopener noreferrer" hidden></a></div>
+      <div class="time-weather"><div id="clock">--:--</div><div id="date"></div>{% if weather_enabled %}<div class="weather">{{ weather_city }} <span id="temp">Weather unavailable</span></div>{% endif %}</div>
       <div class="stats-row">
         <div class="stat"><span>CPU</span><strong id="cpu">—</strong><meter id="cpu-meter" min="0" max="100" value="0" aria-label="CPU usage"></meter></div>
         <div class="stat"><span>RAM</span><strong id="ram">—</strong><meter id="ram-meter" min="0" max="100" value="0" aria-label="RAM usage"></meter></div>
@@ -97,19 +99,18 @@
       <button aria-label="Firefox" title="Firefox" class="button app-btn orange" data-action="launch_firefox"><img class="app-icon" src="/static/icons/firefox.ico?v=2" alt="" width="40" height="40"></button>
       <button aria-label="Firefox Private Browsing" title="Firefox Private Browsing" class="button app-btn purple" data-action="launch_firefox_private"><img class="app-icon" src="/static/icons/firefox-private.ico?v=2" alt="" width="40" height="40"></button>
       <button aria-label="Discord" title="Discord" class="button app-btn blue" data-action="launch_discord"><img class="app-icon" src="/static/icons/discord.ico?v=2" alt="" width="40" height="40"></button>
-      <button aria-label="Limusic" title="Limusic" class="button app-btn green" data-action="launch_limusic"><img class="app-icon" src="/static/icons/youtube-music.svg" alt="" width="40" height="40"></button>
       <button aria-label="Steam" title="Steam" class="button app-btn yellow" data-action="launch_steam"><img class="app-icon" src="/static/icons/steam.ico?v=2" alt="" width="40" height="40"></button>
-      <button class="button app-btn pink" data-action="launch_riot" aria-label="Riot Client" title="Riot Client"><img class="app-icon" src="/static/icons/riot.ico" alt="" width="40" height="40"></button>
-      <button class="button app-btn orange" data-action="launch_vortex" aria-label="Vortex Mod Manager" title="Vortex Mod Manager"><img class="app-icon" src="/static/icons/vortex.ico" alt="" width="40" height="40"></button>
-      <button aria-label="Voicemod" title="Voicemod" class="button app-btn purple" data-action="launch_voicemod"><img class="app-icon" src="/static/icons/voicemod.ico?v=2" alt="" width="40" height="40"></button>
-      <button class="button app-btn orange" data-action="launch_foundry_assets" aria-label="Foundry assets folder" title="Foundry assets folder"><img class="app-icon" src="/static/icons/foundry.png" alt="" width="40" height="40"></button>
       <button aria-label="Visual Studio Code" title="Visual Studio Code" class="button app-btn blue" data-action="launch_vscode"><img class="app-icon" src="/static/icons/vscode.ico?v=2" alt="" width="40" height="40"></button>
+      <button class="button app-btn pink" data-action="launch_krita" aria-label="Krita" title="Krita"><img class="app-icon" src="/static/icons/krita.ico" alt="" width="40" height="40"></button>
+      <button class="button app-btn purple" data-action="launch_obs" aria-label="OBS Studio" title="OBS Studio"><img class="app-icon" src="/static/icons/obs.ico" alt="" width="40" height="40"></button>
+      {% for app in personal_apps %}
+      <button class="button app-btn" data-action="personal_{{ app.id }}" aria-label="{{ app.name }}" title="{{ app.name }}"><img class="app-icon" src="{{ url_for('static', filename='personal/' ~ app.icon) }}" alt="" width="40" height="40"></button>
+      {% endfor %}
       <button aria-label="Windows Terminal" title="Windows Terminal" class="button app-btn teal" data-action="launch_terminal"><img class="app-icon" src="/static/icons/windows-terminal.png?v=2" alt="" width="40" height="40"></button>
       <button class="button app-btn yellow" data-action="launch_stickynotes" aria-label="Sticky Notes" title="Sticky Notes"><img class="app-icon" src="/static/icons/stickynotes.png" alt="" width="40" height="40"></button>
       <button aria-label="File Explorer" title="File Explorer" class="button app-btn purple" data-action="launch_explorer"><img class="app-icon" src="/static/icons/explorer.ico?v=2" alt="" width="40" height="40"></button>
       <button class="button app-btn blue" data-action="launch_settings" aria-label="Windows Settings" title="Windows Settings"><img class="app-icon" src="/static/icons/settings.png" alt="" width="40" height="40"></button>
       <button class="button app-btn blue" data-action="launch_taskmanager" aria-label="Task Manager" title="Task Manager"><img class="app-icon" src="/static/icons/taskmanager.ico?v=2" alt="" width="40" height="40"></button>
-      <button class="button app-btn blue" data-action="launch_pcmanager" aria-label="Microsoft PC Manager" title="Microsoft PC Manager"><img class="app-icon" src="/static/icons/pcmanager.png?v=2" alt="" width="40" height="40"></button>
     </div></section>
   </section>
   <section id="discord" class="page" aria-label="Discord controls" hidden>
@@ -128,6 +129,21 @@
       <p id="steam-status" class="hint" role="status">Open this tab to load your installed games.</p>
       <div id="steam-games" class="steam-grid"></div>
     </section>
+  </section>
+  <section id="obs" class="page" hidden aria-label="OBS Studio">
+    <div class="panel">
+      <h2>OBS Recording</h2>
+      <p class="hint" id="obs-status" role="status">Checking OBS?</p>
+      <div class="media-row">
+        <button class="button" data-action="launch_obs">Open OBS</button>
+        <button class="button" data-obs="obs_start" disabled>Start recording</button>
+        <button class="button" data-obs="obs_pause" disabled>Pause</button>
+        <button class="button" data-obs="obs_resume" disabled>Resume</button>
+        <button class="button" data-obs="obs_stop" disabled>Stop and save</button>
+      </div>
+      <h2>Scenes</h2>
+      <div class="media-row" id="obs-scenes"></div>
+    </div>
   </section>
   <section id="power" class="page" aria-label="PC power" hidden>
     <section class="panel controls-panel"><div class="control-grid power-grid">

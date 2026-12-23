@@ -12,6 +12,10 @@
 * {
   box-sizing: border-box;
 }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 body {
   margin: 0;
   background: radial-gradient(ellipse at top, var(--bg-glow), var(--bg) 65%);
@@ -804,6 +808,7 @@ input[type="range"] {
   background: var(--surface);
   color: var(--text);
   font: inherit;
+  font-size: 16px;
   min-width: 0;
 }
 .steam-toolbar .hint {
@@ -1046,18 +1051,10 @@ input[type="range"] {
     grid-template-areas: "options brand ." "actions actions actions";
   }
 }
-.weather-source {
-  display: block;
-  margin-top: 6px;
-  font-size: 0.75rem;
-  color: var(--muted, #9aa5ce);
-  text-decoration: none;
+#obs .media-row {
+  flex-wrap: wrap;
 }
-
-.weather-source[hidden] {
-  display: none;
-}
-
-.weather-source:hover {
+#obs-scenes .button[aria-pressed="true"] {
+  border-color: var(--accent);
   color: var(--accent);
 }

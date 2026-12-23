@@ -1,4 +1,4 @@
-﻿# Mobile Smart Deck
+# Mobile Smart Deck
 
 Control a Windows PC from a phone or tablet on your home network. Built with Flask, Socket.IO, and a browser interface with five themes.
 
@@ -39,21 +39,20 @@ For quicker access, use your browser's home-screen shortcut option if available.
 
 ## Local configuration
 
-Copy `config.example.json` to `config.local.json`, then edit the copy and restart the server. The local file is ignored by Git. All values are strings; leave an optional app path empty to keep automatic detection. Environment variables override the file. Windows paths in JSON need doubled backslashes, for example `"D:\\Apps\\Vortex\\Vortex.exe"`. `%LOCALAPPDATA%` and other environment variables in paths are expanded.
+Copy `config.example.json` to `config.local.json`, then edit the copy and restart the server. The local file is ignored by Git. All values are strings; leave an optional app path empty to keep automatic detection. Environment variables override the file. Windows paths in JSON need doubled backslashes, for example `"D:\\Apps\\OBS Studio\\bin\\64bit\\obs64.exe"`. `%LOCALAPPDATA%` and other environment variables in paths are expanded.
 
 | Setting | Purpose |
 | --- | --- |
 | `DECK_CITY` | Display name for your weather location |
 | `DECK_LATITUDE`, `DECK_LONGITUDE` | Latitude and longitude for your weather location |
 | `DECK_WEATHER_USER_AGENT` | Identifying app/contact string for MET Norway |
-| `DECK_VORTEX_PATH` | Full path to Vortex.exe |
-| `DECK_RIOT_PATH` | Full path to RiotClientServices.exe |
-| `DECK_LIMUSIC_PATH` | Full path to limusic-app.exe |
-| `DECK_FOUNDRY_ASSETS` | Full path to the Foundry assets folder |
+| `DECK_OBS_PORT` | OBS WebSocket port, normally 4455 |
+| `DECK_OBS_PASSWORD` | OBS WebSocket password, stored locally |
+| `DECK_OBS_PATH`, `DECK_KRITA_PATH` | Optional executable paths for custom installs |
 
-Set the city label and both coordinates to your location; changing the label alone does not change the forecast location. Weather uses the configured coordinates rather than detecting your device's location.
+Set both coordinates to enable weather and choose a city label; changing the label alone does not change the forecast location. Weather uses the configured coordinates rather than detecting your device's location.
 
-Weather uses MET Norway with Open-Meteo as a fallback. It checks every ten minutes, respects provider cache expiry, and retries failed updates after one minute. The last successful estimate survives server restarts for up to six hours and is marked cached during outages. The interface shows the provider and update time. Temperatures are forecast-based estimates.
+Weather uses MET Norway with Open-Meteo as a fallback. It checks every ten minutes, respects provider cache expiry, and retries failed updates after one minute. The last successful estimate survives server restarts for up to six hours and is marked cached during outages. Temperatures are forecast-based estimates.
 
 ## Controls and limitations
 
@@ -104,3 +103,11 @@ Keep credentials, logs, virtual environments, caches, and local configuration ou
 Use a trusted home network. The default HTTP connection is unencrypted; do not expose port 5000 to the public internet or forward it through your router. Pairing is intended for local use and does not replace secure remote access infrastructure. See [SECURITY.md](SECURITY.md).
 
 Project code is MIT licensed; see [LICENSE](LICENSE). Third-party assets and services retain their respective rights; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## OBS recording
+
+In OBS Studio, open **Tools > WebSocket Server Settings**, enable the server, and keep password authentication enabled. Copy the port and password into `config.local.json` and restart Smart Deck. The deck connects to OBS on the same PC. See the [OBS Remote Control Guide](https://obsproject.com/kb/remote-control-guide).
+
+Use the OBS tab to start, pause, resume, or stop and save a recording. The tab shows the recording state and buttons for scenes from your active OBS scene collection. Set up sources, audio tracks, and the output folder in OBS before recording.
+
+Keep any optional personal launcher profile in `personal-apps.json` and its icons in `static/personal/`. Both are ignored by Git. A profile is a JSON array of entries with `id`, `name`, `icon`, and `paths`. Use `"folder": true` to open a folder. Only install profiles you trust.
