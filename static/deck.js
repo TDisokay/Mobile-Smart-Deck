@@ -224,7 +224,9 @@ async function updateObs(action = 'obs_status', extra = {}) {
   try {
     const result = await sendCommand(action, extra, action === 'obs_status');
     const state = result?.obs;
-    byId('obs-status').textContent = !state ? 'OBS unavailable. Open OBS and check the WebSocket setup.'
+    const status = byId('obs-status');
+    status.dataset.recording = String(Boolean(state?.active && !state.paused));
+    status.textContent = !state ? 'OBS unavailable. Launch OBS from Apps to reconnect.'
       : !state.active ? 'Ready to record'
       : `${state.paused ? 'Paused' : 'Recording'} ? ${state.time}`;
     document.querySelectorAll('[data-obs]').forEach(button => {
@@ -234,13 +236,16 @@ async function updateObs(action = 'obs_status', extra = {}) {
         (command === 'obs_resume' && !state.paused));
     });
     const scenes = byId('obs-scenes');
+    byId('obs-scenes-panel').hidden = !state?.scenes.length;
     const sceneKey = JSON.stringify([state?.scene, state?.scenes]);
     if (scenes.dataset.state !== sceneKey) {
       scenes.dataset.state = sceneKey;
       scenes.replaceChildren(...(state?.scenes || []).map(name => {
         const button = document.createElement('button');
-        button.className = 'button';
-        button.textContent = name;
+        button.className = 'button disc-btn';
+        const label = document.createElement('strong');
+        label.textContent = name;
+        button.append(label);
         button.setAttribute('aria-pressed', String(name === state.scene));
         button.addEventListener('click', () => updateObs('obs_scene', { scene: name }));
         return button;

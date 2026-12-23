@@ -1051,10 +1051,20 @@ input[type="range"] {
     grid-template-areas: "options brand ." "actions actions actions";
   }
 }
-#obs .media-row {
-  flex-wrap: wrap;
+#obs .obs-status {
+  margin: 0 0 14px;
 }
-#obs-scenes .button[aria-pressed="true"] {
-  border-color: var(--accent);
+#obs .obs-status[data-recording="true"] {
   color: var(--accent);
+  font-weight: 600;
+}
+#obs-scenes-panel[hidden] {
+  display: none;
+}
+#obs-scenes .disc-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+#obs-scenes .disc-btn strong {
+  overflow-wrap: anywhere;
 }

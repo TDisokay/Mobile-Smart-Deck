@@ -37,6 +37,12 @@ Paired browsers are remembered for 30 days. Keep `.deck-access.json` private: it
 
 For quicker access, use your browser's home-screen shortcut option if available. Shortcut options and standalone display depend on your browser and operating system. You can also bookmark the dashboard.
 
+## OBS recording
+
+In OBS Studio, open **Tools > WebSocket Server Settings**, enable the server, and keep password authentication enabled. Copy the port and password into `config.local.json` and restart Smart Deck. The deck connects to OBS on the same PC. See the [OBS Remote Control Guide](https://obsproject.com/kb/remote-control-guide).
+
+Use the OBS tab to start, pause, resume, or stop and save a recording. The tab shows the recording state and buttons for scenes from your active OBS scene collection. Set up sources, audio tracks, and the output folder in OBS before recording.
+
 ## Local configuration
 
 Copy `config.example.json` to `config.local.json`, then edit the copy and restart the server. The local file is ignored by Git. All values are strings; leave an optional app path empty to keep automatic detection. Environment variables override the file. Windows paths in JSON need doubled backslashes, for example `"D:\\Apps\\OBS Studio\\bin\\64bit\\obs64.exe"`. `%LOCALAPPDATA%` and other environment variables in paths are expanded.
@@ -103,11 +109,5 @@ Keep credentials, logs, virtual environments, caches, and local configuration ou
 Use a trusted home network. The default HTTP connection is unencrypted; do not expose port 5000 to the public internet or forward it through your router. Pairing is intended for local use and does not replace secure remote access infrastructure. See [SECURITY.md](SECURITY.md).
 
 Project code is MIT licensed; see [LICENSE](LICENSE). Third-party assets and services retain their respective rights; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-## OBS recording
-
-In OBS Studio, open **Tools > WebSocket Server Settings**, enable the server, and keep password authentication enabled. Copy the port and password into `config.local.json` and restart Smart Deck. The deck connects to OBS on the same PC. See the [OBS Remote Control Guide](https://obsproject.com/kb/remote-control-guide).
-
-Use the OBS tab to start, pause, resume, or stop and save a recording. The tab shows the recording state and buttons for scenes from your active OBS scene collection. Set up sources, audio tracks, and the output folder in OBS before recording.
 
 Keep any optional personal launcher profile in `personal-apps.json` and its icons in `static/personal/`. Both are ignored by Git. A profile is a JSON array of entries with `id`, `name`, `icon`, and `paths`. Use `"folder": true` to open a folder. Only install profiles you trust.

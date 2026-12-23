@@ -9,10 +9,10 @@
   <meta name="apple-mobile-web-app-title" content="Smart Deck">
   <title>Tokyo Night · Smart Deck</title>
   <script src="{{ url_for('static', filename='theme.js') }}?v=1"></script>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=30">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=33">
   <link rel="stylesheet" href="{{ url_for('static', filename='themes.css') }}?v=11">
   <script defer src="{{ url_for('static', filename='socket.io.min.js') }}"></script>
-  <script defer src="{{ url_for('static', filename='deck.js') }}?v=34"></script>
+  <script defer src="{{ url_for('static', filename='deck.js') }}?v=37"></script>
 <script defer src="/static/viewport.js?v=1"></script>
 </head>
 <body>
@@ -31,6 +31,7 @@
   <symbol id="icon-video" viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="14" rx="3"/><path d="m15 10 7-4v12l-7-4Z"/></symbol>
   <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M11 4 6 8H2v8h4l5 4ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
   <symbol id="icon-volume-muted" viewBox="0 0 24 24"><path d="M11 4 6 8H2v8h4l5 4Zm5 5 6 6m0-6-6 6"/></symbol>
+  <symbol id="icon-record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="currentColor" stroke="none"/></symbol>
   <symbol id="icon-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
   <symbol id="icon-sound" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></symbol>
   <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/></symbol>
@@ -61,8 +62,8 @@
     <button class="tab active" data-page="home" aria-pressed="true">Dashboard</button>
     <button class="tab" data-page="apps" aria-pressed="false">Apps</button>
     <button class="tab" data-page="discord" aria-pressed="false">Discord</button>
-    <button class="tab" data-page="steam" aria-pressed="false">Steam</button>
     <button class="tab" data-page="obs" aria-pressed="false">OBS</button>
+    <button class="tab" data-page="steam" aria-pressed="false">Steam</button>
     <button class="tab" data-page="power" aria-pressed="false">Power</button>
   </nav>
   <section id="home" class="page active" aria-label="Dashboard">
@@ -130,20 +131,21 @@
       <div id="steam-games" class="steam-grid"></div>
     </section>
   </section>
-  <section id="obs" class="page" hidden aria-label="OBS Studio">
-    <div class="panel">
-      <h2>OBS Recording</h2>
-      <p class="hint" id="obs-status" role="status">Checking OBS?</p>
-      <div class="media-row">
-        <button class="button" data-action="launch_obs">Open OBS</button>
-        <button class="button" data-obs="obs_start" disabled>Start recording</button>
-        <button class="button" data-obs="obs_pause" disabled>Pause</button>
-        <button class="button" data-obs="obs_resume" disabled>Resume</button>
-        <button class="button" data-obs="obs_stop" disabled>Stop and save</button>
+  <section id="obs" class="page" aria-label="OBS Studio" hidden>
+    <section class="panel discord-panel">
+      <h2>Recording</h2>
+      <p class="hint obs-status" id="obs-status" role="status">Checking OBS</p>
+      <div class="discord-grid">
+        <button class="button disc-btn" data-obs="obs_start" disabled>{{ icon('record') }}<strong>Start recording</strong></button>
+        <button class="button disc-btn" data-obs="obs_pause" disabled>{{ icon('pause') }}<strong>Pause</strong></button>
+        <button class="button disc-btn" data-obs="obs_resume" disabled>{{ icon('play') }}<strong>Resume</strong></button>
+        <button class="button disc-btn danger" data-obs="obs_stop" disabled>{{ icon('stop') }}<strong>Stop and save</strong></button>
       </div>
+    </section>
+    <section class="panel discord-panel" id="obs-scenes-panel" hidden>
       <h2>Scenes</h2>
-      <div class="media-row" id="obs-scenes"></div>
-    </div>
+      <div class="discord-grid" id="obs-scenes" aria-label="OBS scenes"></div>
+    </section>
   </section>
   <section id="power" class="page" aria-label="PC power" hidden>
     <section class="panel controls-panel"><div class="control-grid power-grid">
